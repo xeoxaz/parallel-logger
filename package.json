@@ -1,0 +1,50 @@
+{
+  "name": "parallel-logger",
+  "version": "1.0.0",
+  "description": "A creative two-column side-by-side logging system for Node.js",
+  "main": "lib/index.ts",
+  "module": "lib/index.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./lib/index.ts",
+      "types": "./lib/index.ts"
+    }
+  },
+  "scripts": {
+    "demo": "bun run index.ts",
+    "example": "bun run examples/simple-usage.ts",
+    "build": "bun build lib/index.ts --outdir dist",
+    "prepublishOnly": "bun run build"
+  },
+  "keywords": [
+    "logging",
+    "console",
+    "terminal",
+    "columns",
+    "side-by-side",
+    "typescript",
+    "ansi"
+  ],
+  "author": "xeoxaz",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xeoxaz/get_cake.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xeoxaz/get_cake/issues"
+  },
+  "homepage": "https://github.com/xeoxaz/get_cake#readme",
+  "private": false,
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^20.0.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
