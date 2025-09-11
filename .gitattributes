@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+# Ensure consistent diff for lock files
+package-lock.json linguist-generated=true
+yarn.lock linguist-generated=true
+bun.lock linguist-generated=true
+
+# Treat TypeScript declaration files as source
+*.d.ts text

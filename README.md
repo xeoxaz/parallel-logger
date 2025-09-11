@@ -1,5 +1,9 @@
 # Parallel Logger
 
+[![npm version](https://img.shields.io/npm/v/parallel-logger.svg)](https://www.npmjs.com/package/parallel-logger)
+[![CI](https://github.com/xeoxaz/parallel-logger/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/xeoxaz/parallel-logger/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+
 A creative two-column side-by-side logging system for Node.js that displays logs in separate columns simultaneously.
 
 ## Features
@@ -58,6 +62,20 @@ const logger3 = new ParallelLogger('Logger3', 80, colors.CYAN);
 setInterval(() => logger1.log('Fast log'), 500);
 setInterval(() => logger2.log('Medium log'), 1000);
 setInterval(() => logger3.log('Slow log'), 2000);
+```
+
+### CommonJS (require) Usage
+
+If you're in a CommonJS environment (e.g., older Node setups without `type: module`):
+
+```js
+const { ParallelLogger, colors, clearScreen, getColumnPosition } = require('parallel-logger');
+
+clearScreen();
+const left = new ParallelLogger('LEFT', getColumnPosition('left'), colors.BLUE);
+const right = new ParallelLogger('RIGHT', getColumnPosition('right'), colors.GREEN);
+left.log('Hello from CJS');
+right.log('Hi from CJS');
 ```
 
 ## API Reference
@@ -120,6 +138,10 @@ bun run demo
 ## License
 
 MIT
+
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md) for release history.
 
 ## Contributing
 

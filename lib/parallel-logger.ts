@@ -28,7 +28,7 @@ export class ParallelLogger {
   }
 
   // Method to set custom timestamp format
-  setTimestampFormat(format: (date: Date) => string) {
+  setTimestampFormat(_format: (date: Date) => string) {
     // This would require modifying the log method, but for simplicity, we'll keep it basic
   }
 }
@@ -54,5 +54,8 @@ export function getColumnPosition(position: 'left' | 'right' | number): number {
   if (typeof position === 'number') {
     return position;
   }
-  return position === 'left' ? 1 : Math.floor(process.stdout.columns / 2) + 1;
+  const width = typeof process.stdout.columns === 'number' && process.stdout.columns > 0
+    ? process.stdout.columns
+    : 80; // fallback width for non-TTY environments
+  return position === 'left' ? 1 : Math.floor(width / 2) + 1;
 }
