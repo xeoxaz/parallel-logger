@@ -1,6 +1,6 @@
 {
   "name": "parallel-logger",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A creative two-column side-by-side logging system for Node.js",
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -19,7 +19,7 @@
     "example": "bun run examples/simple-usage.ts",
     "clean": "rimraf dist",
     "build:types": "tsc -p tsconfig.build.json",
-  "build:js": "esbuild lib/index.ts --bundle --platform=node --target=node16 --format=esm --outfile=dist/index.js && esbuild lib/index.ts --bundle --platform=node --target=node16 --format=cjs --outfile=dist/index.cjs",
+    "build:js": "esbuild lib/index.ts --bundle --platform=node --target=node16 --format=esm --outfile=dist/index.js && esbuild lib/index.ts --bundle --platform=node --target=node16 --format=cjs --outfile=dist/index.cjs",
     "build": "npm run clean && npm run build:js && npm run build:types",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -71,7 +71,7 @@
     "vite": "^4.5.3",
     "rimraf": "^5.0.5",
     "esbuild": "^0.23.0",
-  "eslint": "^8.57.0",
+    "eslint": "^8.57.0",
     "@typescript-eslint/parser": "^7.18.0",
     "@typescript-eslint/eslint-plugin": "^7.18.0",
     "prettier": "^3.3.3",
@@ -79,7 +79,9 @@
   },
   "typesVersions": {
     "*": {
-      "*": ["dist/*"]
+      "*": [
+        "dist/*"
+      ]
     }
   },
   "engines": {
